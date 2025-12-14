@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:genui/genui.dart';
@@ -69,7 +71,7 @@ class _GenUiAppState extends State<GenUiApp> {
         _isLoading = false;
         _errorMessage = 'Error: ${e.toString()}';
       });
-      print('Error sending message: $e');
+      log('Error sending message: $e');
     }
   }
 
@@ -214,8 +216,8 @@ final _schema = S.object(
 final mealsCard = CatalogItem(
   name: 'MealsCard',
   dataSchema: _schema,
-  widgetBuilder: (data) {
-    final json = data as Map<String, Object?>;
+  widgetBuilder: (context) {
+    final json = context.data as Map<String, Object?>;
     final title = json['title'] as String;
     final meals = (json['meals'] as List<dynamic>).cast<Map<String, Object?>>();
 
@@ -227,7 +229,7 @@ final mealsCard = CatalogItem(
           child: Text(
             title,
             style: Theme.of(
-              data.buildContext,
+              context.buildContext,
             ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
         ),
@@ -237,7 +239,7 @@ final mealsCard = CatalogItem(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: meals.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
             itemBuilder: (context, index) {
               final meal = meals[index];
               return _MealCard(meal: meal);
