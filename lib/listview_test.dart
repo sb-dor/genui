@@ -30,10 +30,19 @@ class _ListViewTestState extends State<_ListViewTest> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: ListView.builder(
-        itemCount: 1000,
-        itemBuilder: (context, index) => _ListItem(index: index),
-      ),
+      // Example 1:
+      // body: CustomScrollView(
+      //         slivers: [
+      //           SliverFixedExtentList.builder(
+      //             itemExtent: 50,
+      //             itemCount: 1000,
+      //             itemBuilder: (context, index) => _ListItem(index: index),
+      //           ),
+      //           SliverList.builder(itemBuilder: (context, index) => _ListItem(index: index)),
+      //           SliverList.list(children: [...List.generate(1000, (index) => _ListItem(index: index))]),
+      //         ],
+      //       ),
+      body: ListView(children: [...List.generate(100, (index) => _ListItem(index: index))]),
     );
   }
 }
