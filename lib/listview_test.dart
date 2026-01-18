@@ -42,7 +42,15 @@ class _ListViewTestState extends State<_ListViewTest> {
       //           SliverList.list(children: [...List.generate(1000, (index) => _ListItem(index: index))]),
       //         ],
       //       ),
-      body: ListView(children: [...List.generate(100, (index) => _ListItem(index: index))]),
+
+      // Example 2:
+      // body: ListView(children: [...List.generate(100, (index) => _ListItem(index: index))]),
+
+      // Example 3:
+      body: ListView.builder(
+        itemCount: 1000,
+        itemBuilder: (context, index) => _ListItem(index: index),
+      ),
     );
   }
 }
