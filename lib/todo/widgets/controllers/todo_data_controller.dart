@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:genui_project/todo/models/todo.dart';
 
 class TodoDataController with ChangeNotifier {
-  List<Todo> _selectedTodos = [];
+  final List<Todo> _selectedTodos = [];
   List<Todo> get selectedTodos => _selectedTodos;
 
   String? _searchQuery;

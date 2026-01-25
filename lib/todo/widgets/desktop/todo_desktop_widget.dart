@@ -15,8 +15,6 @@ class _TodoDesktopWidgetState extends State<TodoDesktopWidget> {
 
   late final _todoController = _todoConfigInhWidget.todoController;
 
-  late final _todoDataController = _todoConfigInhWidget.todoDataController;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
