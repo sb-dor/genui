@@ -38,7 +38,10 @@ class _MainAppState extends State<MainApp> {
     /// All descendants can access it via context.read/watch
     return ChangeNotifierProvider.value(
       value: _applicationState,
-      child: const MaterialApp(debugShowCheckedModeBanner: false, home: HomeScreen()),
+      child: const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: HomeScreen(),
+      ),
     );
   }
 }
@@ -91,7 +94,10 @@ class _ProfileState extends State<Profile> {
       listenable: _controller,
 
       /// Child parameter allows optimization of non-changing subtree
-      child: const Padding(padding: EdgeInsets.all(8.0), child: Icon(Icons.person, size: 32)),
+      child: const Padding(
+        padding: EdgeInsets.all(8.0),
+        child: Icon(Icons.person, size: 32),
+      ),
       builder: (context, child) {
         /// some other widgets
         return Card(margin: const EdgeInsets.all(16), child: SizedBox());
@@ -146,7 +152,10 @@ class StaticWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Const', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            Text(
+              'Const',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
             SizedBox(height: 8),
             Text(
               'Never rebuilds because there is no listeners inside.',

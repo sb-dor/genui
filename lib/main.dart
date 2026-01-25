@@ -8,7 +8,9 @@ late final SharedPreferences sharedPreferences;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   sharedPreferences = await SharedPreferences.getInstance();
-  final todoRepository = TodoRepositoryImpl(sharedPreferences: sharedPreferences);
+  final todoRepository = TodoRepositoryImpl(
+    sharedPreferences: sharedPreferences,
+  );
 
   runApp(MainApp(todoRepository: todoRepository));
 }
@@ -23,7 +25,9 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'GenUI Demo',
-      home: TodoConfigWidget(repository: TodoRepositoryImpl(sharedPreferences: sharedPreferences)),
+      home: TodoConfigWidget(
+        repository: TodoRepositoryImpl(sharedPreferences: sharedPreferences),
+      ),
     );
   }
 }
@@ -51,24 +55,40 @@ class HomePage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => TodoConfigWidget(repository: todoRepository),
+                    builder: (context) =>
+                        TodoConfigWidget(repository: todoRepository),
                   ),
                 );
               },
               style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
               ),
-              child: const Text('Open Todo App', style: TextStyle(fontSize: 18)),
+              child: const Text(
+                'Open Todo App',
+                style: TextStyle(fontSize: 18),
+              ),
             ),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => const SnakeGame()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SnakeGame()),
+                );
               },
               style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
               ),
-              child: const Text('Play Snake Game', style: TextStyle(fontSize: 18)),
+              child: const Text(
+                'Play Snake Game',
+                style: TextStyle(fontSize: 18),
+              ),
             ),
           ],
         ),

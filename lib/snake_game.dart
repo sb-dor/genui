@@ -15,7 +15,10 @@ class Position {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is Position && runtimeType == other.runtimeType && x == other.x && y == other.y;
+      other is Position &&
+          runtimeType == other.runtimeType &&
+          x == other.x &&
+          y == other.y;
 
   @override
   int get hashCode => x.hashCode ^ y.hashCode;
@@ -94,10 +97,7 @@ class _SnakeGameState extends State<SnakeGame> {
   void _generateFood() {
     Position newFood;
     do {
-      newFood = Position(
-        random.nextInt(gridSize),
-        random.nextInt(gridSize),
-      );
+      newFood = Position(random.nextInt(gridSize), random.nextInt(gridSize));
     } while (snake.contains(newFood));
     food = newFood;
   }
@@ -126,7 +126,10 @@ class _SnakeGameState extends State<SnakeGame> {
       final head = snake.first.move(direction);
 
       // Check wall collision
-      if (head.x < 0 || head.x >= gridSize || head.y < 0 || head.y >= gridSize) {
+      if (head.x < 0 ||
+          head.x >= gridSize ||
+          head.y < 0 ||
+          head.y >= gridSize) {
         _gameOver();
         return;
       }
@@ -182,12 +185,18 @@ class _SnakeGameState extends State<SnakeGame> {
               children: [
                 Text(
                   'High Score: $highScore',
-                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Text(
                   'Score: $score',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -249,17 +258,28 @@ class _SnakeGameState extends State<SnakeGame> {
                       children: [
                         const Text(
                           'Game Over!',
-                          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.red),
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.red,
+                          ),
                         ),
                         const SizedBox(height: 10),
                         Text(
                           'Your Score: $score',
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                         const SizedBox(height: 5),
                         Text(
                           'High Score: $highScore',
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.orange),
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.orange,
+                          ),
                         ),
                         const SizedBox(height: 15),
                         ElevatedButton(
@@ -312,12 +332,7 @@ class SnakePainter extends CustomPainter {
     final headPaint = Paint()..color = Colors.green.shade800;
     final head = snake.first;
     canvas.drawRect(
-      Rect.fromLTWH(
-        head.x * cellSize,
-        head.y * cellSize,
-        cellSize,
-        cellSize,
-      ),
+      Rect.fromLTWH(head.x * cellSize, head.y * cellSize, cellSize, cellSize),
       headPaint,
     );
 

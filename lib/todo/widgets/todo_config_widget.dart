@@ -82,22 +82,13 @@ class TodoConfigWidgetState extends State<TodoConfigWidget> {
               builder: (context, constraints) {
                 if (constraints.maxWidth < 600) {
                   // Mobile view
-                  return TodoMobileWidget(
-                    controller: todoController,
-                    dataController: todoDataController,
-                  );
+                  return TodoMobileWidget();
                 } else if (constraints.maxWidth < 1000) {
                   // Tablet view
-                  return TodoTabletWidget(
-                    controller: todoController,
-                    dataController: todoDataController,
-                  );
+                  return TodoTabletWidget();
                 } else {
                   // Desktop view
-                  return TodoDesktopWidget(
-                    controller: todoController,
-                    dataController: todoDataController,
-                  );
+                  return TodoDesktopWidget();
                 }
               },
             ),

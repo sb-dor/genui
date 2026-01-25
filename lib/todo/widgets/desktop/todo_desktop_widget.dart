@@ -1,14 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:genui_project/todo/controller/todo_controller.dart';
 import 'package:genui_project/todo/models/todo.dart';
-import 'package:genui_project/todo/widgets/controllers/todo_data_controller.dart';
+import 'package:genui_project/todo/widgets/todo_config_widget.dart';
 
-class TodoDesktopWidget extends StatelessWidget {
-  const TodoDesktopWidget({Key? key, required this.controller, required this.dataController})
-    : super(key: key);
+class TodoDesktopWidget extends StatefulWidget {
+  const TodoDesktopWidget({super.key});
 
-  final TodoController controller;
-  final TodoDataController dataController;
+  @override
+  State<TodoDesktopWidget> createState() => _TodoDesktopWidgetState();
+}
+
+class _TodoDesktopWidgetState extends State<TodoDesktopWidget> {
+  late final _todoConfigInhWidget = TodoConfigInhWidget.of(context);
+
+  late final _todoController = _todoConfigInhWidget.todoController;
+
+  late final _todoDataController = _todoConfigInhWidget.todoDataController;
 
   @override
   Widget build(BuildContext context) {
@@ -39,9 +46,9 @@ class TodoDesktopWidget extends StatelessWidget {
           // Main content
           Expanded(
             child: ListenableBuilder(
-              listenable: controller,
+              listenable: _todoController,
               builder: (context, child) {
-                return switch (controller.state) {
+                return switch (_todoController.state) {
                   Todo$InitialState() => const Center(child: Text('No todos yet')),
                   Todo$InProgressState() => const Center(child: CircularProgressIndicator()),
                   Todo$ErrorState(:final message) => Center(child: Text('Error: $message')),
@@ -71,7 +78,7 @@ class TodoDesktopWidget extends StatelessWidget {
             leading: Checkbox(
               value: todo.isCompleted,
               onChanged: (value) {
-                controller.toggleTodo(todo.id);
+                _todoController.toggleTodo(todo.id);
               },
             ),
             title: Text(
@@ -82,11 +89,22 @@ class TodoDesktopWidget extends StatelessWidget {
               todo.description,
               style: TextStyle(decoration: todo.isCompleted ? TextDecoration.lineThrough : null),
             ),
-            trailing: IconButton(
-              icon: const Icon(Icons.delete),
-              onPressed: () {
-                controller.deleteTodo(todo.id);
-              },
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.edit),
+                  onPressed: () {
+                    _editTodo(context, todo);
+                  },
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete),
+                  onPressed: () {
+                    _todoController.deleteTodo(todo.id);
+                  },
+                ),
+              ],
             ),
           ),
         );
@@ -121,7 +139,7 @@ class TodoDesktopWidget extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 if (titleController.text.isNotEmpty) {
-                  controller.addTodo(
+                  _todoController.addTodo(
                     title: titleController.text,
                     description: descriptionController.text,
                   );
@@ -129,6 +147,49 @@ class TodoDesktopWidget extends StatelessWidget {
                 }
               },
               child: const Text('Add'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _editTodo(BuildContext context, Todo todo) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        final titleController = TextEditingController(text: todo.title);
+        final descriptionController = TextEditingController(text: todo.description);
+
+        return AlertDialog(
+          title: const Text('Edit Todo'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: titleController,
+                decoration: const InputDecoration(labelText: 'Title'),
+              ),
+              TextField(
+                controller: descriptionController,
+                decoration: const InputDecoration(labelText: 'Description'),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            ElevatedButton(
+              onPressed: () {
+                if (titleController.text.isNotEmpty) {
+                  _todoController.updateTodo(
+                    id: todo.id,
+                    title: titleController.text,
+                    description: descriptionController.text,
+                  );
+                  Navigator.pop(context);
+                }
+              },
+              child: const Text('Update'),
             ),
           ],
         );
