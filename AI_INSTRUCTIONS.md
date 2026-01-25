@@ -450,6 +450,103 @@ dart run build_runner build && dart format lib/
 
 This command will generate all necessary files based on annotations in your code, such as Freezed classes, JSON serializers, and other generated code.
 
+### Model CopyWith Pattern
+
+For models that use the `copyWith` method, they must use the `ValueGetter` function from the foundation package for optional parameters. This ensures proper null-safety and functional updates:
+
+```dart
+Example copyWith({
+  int? id,
+  ValueGetter<double?>? parameter_1,
+  ValueGetter<double?>? parameter_2,
+  ValueGetter<double?>? invoicesQty,
+  ValueGetter<double?>? returnsTotal,
+  ValueGetter<double?>? returnsQty,
+  ValueGetter<double?>? paymentsTotal,
+  ValueGetter<double?>? paymentsQty,
+  ValueGetter<double?>? grandTotal,
+  // ... other parameters
+}) {
+  return Example(
+    id: id ?? this.id,
+    parameter_1: parameter_1 != null ? parameter_1() : this.parameter_1,
+    parameter_2: parameter_2 != null ? parameter_2() : this.parameter_2,
+    invoicesQty: invoicesQty != null ? invoicesQty() : this.invoicesQty,
+    returnsTotal: returnsTotal != null ? returnsTotal() : this.returnsTotal,
+    returnsQty: returnsQty != null ? returnsQty() : this.returnsQty,
+    paymentsTotal: paymentsTotal != null ? paymentsTotal() : this.paymentsTotal,
+    paymentsQty: paymentsQty != null ? paymentsQty() : this.paymentsQty,
+    grandTotal: grandTotal != null ? grandTotal() : this.grandTotal,
+    // ... assign other parameters
+  );
+}
+```
+
+### Accessing Dependencies Through Inherited Widgets
+
+To access dependencies that were initialized inside the `ExampleConfigWidget`, use the `ExampleConfigInhWidget.of(context)` pattern. For example, if you have an `ExampleMobileWidget` that needs to access the `ExampleDataController` initialized in the `ExampleConfigWidget`:
+
+```dart
+class ExampleMobileWidget extends StatefulWidget {
+  const ExampleMobileWidget({super.key});
+
+  @override
+  State<ExampleMobileWidget> createState() =>
+      _ExampleMobileWidgetState();
+}
+
+class _ExampleMobileWidgetState
+    extends State<ExampleMobileWidget> {
+  late final _exampleInhWidget = ExampleConfigInhWidget.of(
+    context,
+  );
+
+  late final _exampleDataController =
+      _exampleInhWidget.exampleDataController;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _exampleDataController,
+      builder: (context, child) {
+        // Build UI based on the controller's state
+        return Container(
+          // Your widget implementation
+        );
+      },
+    );
+  }
+}
+```
+
+### Modern Dart Constructor Syntax
+
+Use the modern Dart syntax for calling the parent constructor in the super parameter. Instead of the old approach of extending child constructors with explicit `super()` calls, you can now use the `super()` named parameter directly:
+
+```dart
+// Modern approach
+const ExampleMobileWidget({super.key});
+
+// Rather than the older approach which required more verbose syntax
+```
+
+### Using ListenableBuilder for ChangeNotifier
+
+When listening to an `ExampleDataController` (which extends `ChangeNotifier`), use `ListenableBuilder` instead of `ValueListenableBuilder`. `ListenableBuilder` is designed for objects that extend `Listenable` (like `ChangeNotifier`), while `ValueListenableBuilder` is specifically for `ValueNotifier`:
+
+```dart
+// Correct approach for ChangeNotifier
+ListenableBuilder(
+  listenable: exampleDataController,
+  builder: (context, child) {
+    // Return your widget here
+    return YourWidget();
+  },
+)
+
+// Rather than ValueListenableBuilder which is for ValueNotifier
+```
+
 ## Conclusion
 
 The Flutter application demonstrates a well-implemented clean architecture with:
